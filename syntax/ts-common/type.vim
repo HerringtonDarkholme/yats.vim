@@ -66,7 +66,7 @@ syntax region  typescriptStringLiteralType contained
 syntax region  typescriptTemplateLiteralType contained
   \ start=/`/  skip=/\\\\\|\\`\|\n/  end=/`\|$/
   \ contains=typescriptTemplateSubstitutionType
-  \ nextgroup=typescriptTypeOperator
+  \ nextgroup=@typescriptTypeOperator
   \ skipwhite skipempty
 
 syntax region  typescriptTemplateSubstitutionType matchgroup=typescriptTemplateSB

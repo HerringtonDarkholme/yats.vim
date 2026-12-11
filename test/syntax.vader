@@ -1053,6 +1053,13 @@ Execute:
   AssertEqual 'typescriptConditionalType', SyntaxAt(3, 3)
   AssertEqual 'typescriptTypeReference', SyntaxAt(3, 5)
 
+Given typescript (conditional type after a template literal type):
+  type X = Y extends Z ? `${Y}`
+    : string
+Execute:
+  AssertEqual 'typescriptConditionalType', SyntaxAt(2, 3)
+  AssertEqual 'typescriptPredefinedType', SyntaxAt(2, 5)
+
 Given typescript (ternary in objeect):
   const func = a => {
     return { a: b === 'test' ? `${val}` : 'test' }
