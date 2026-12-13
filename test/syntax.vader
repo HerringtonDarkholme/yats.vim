@@ -1053,6 +1053,25 @@ Execute:
   AssertEqual 'typescriptConditionalType', SyntaxAt(3, 3)
   AssertEqual 'typescriptTypeReference', SyntaxAt(3, 5)
 
+Given typescript (conditional type on a function type with rest or optional parameter):
+  type X = Y extends (...a: any) => any ? string : Y
+  type X = Y extends (a?: any) => any ? string : Y
+Execute:
+  AssertEqual 'typescriptRestOrSpread', SyntaxAt(1, 21)
+  AssertEqual 'typescriptFuncTypeArrow', SyntaxAt(1, 32)
+  AssertEqual 'typescriptConditionalType', SyntaxAt(1, 39)
+  AssertEqual 'typescriptPredefinedType', SyntaxAt(1, 41)
+  AssertEqual 'typescriptTypeReference', SyntaxAt(1, 50)
+  AssertEqual 'typescriptFuncTypeArrow', SyntaxAt(2, 30)
+  AssertEqual 'typescriptConditionalType', SyntaxAt(2, 37)
+
+Given typescript (conditional type after a template literal type):
+  type X = Y extends Z ? `${Y}`
+    : string
+Execute:
+  AssertEqual 'typescriptConditionalType', SyntaxAt(2, 3)
+  AssertEqual 'typescriptPredefinedType', SyntaxAt(2, 5)
+
 Given typescript (ternary in objeect):
   const func = a => {
     return { a: b === 'test' ? `${val}` : 'test' }
