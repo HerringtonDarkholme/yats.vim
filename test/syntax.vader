@@ -1151,6 +1151,43 @@ Execute:
   AssertEqual 'typescriptProperty', SyntaxAt(1, 2)
   AssertEqual 'typescriptBinaryOp', SyntaxAt(1, 6)
 
+Given typescript (type modifier on an exported name):
+  export { A, type B } from './foo';
+  export { C } from './bar';
+Execute:
+  AssertEqual 'typescriptExportTypeModifier', SyntaxAt(1, 13)
+  AssertNotEqual 'typescriptAliasDeclaration', SyntaxAt(1, 18)
+  AssertEqual 'typescriptImport', SyntaxAt(1, 22)
+  AssertEqual 'typescriptExport', SyntaxAt(2, 1)
+  AssertEqual 'typescriptString', SyntaxAt(2, 19)
+
+Given typescript (multiline exports with aliases and comments):
+  export
+  {
+    A, /* } */
+    type B as C, // }
+  } from './foo';
+Execute:
+  AssertEqual 'typescriptComment', SyntaxAt(3, 6)
+  AssertEqual 'typescriptExportTypeModifier', SyntaxAt(4, 3)
+  AssertEqual 'typescriptCastKeyword', SyntaxAt(4, 10)
+  AssertEqual 'typescriptLineComment', SyntaxAt(4, 16)
+  AssertEqual 'typescriptImport', SyntaxAt(5, 3)
+
+Given typescript (comments and a value named type in an export):
+  export /* public */ {
+    type as alias,
+    type /* note */ Item
+  };
+  export type Foo = number;
+Execute:
+  AssertEqual 'typescriptComment', SyntaxAt(1, 8)
+  AssertNotEqual 'typescriptExportTypeModifier', SyntaxAt(2, 3)
+  AssertEqual 'typescriptCastKeyword', SyntaxAt(2, 8)
+  AssertEqual 'typescriptExportTypeModifier', SyntaxAt(3, 3)
+  AssertEqual 'typescriptComment', SyntaxAt(3, 8)
+  AssertEqual 'typescriptAliasKeyword', SyntaxAt(5, 8)
+
 Given typescript (type modifier on import name):
   import { type BaseType } from "./some-module.js";
 Execute:

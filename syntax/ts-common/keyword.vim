@@ -17,11 +17,24 @@ syntax region  typescriptImportBlock
   \ contained
   \ contains=typescriptIdentifierName,typescriptImportType,typescriptString
   \ fold
+syntax cluster typescriptExportClause
+  \ contains=typescriptExportType,typescriptExportBlock,typescriptExportComment
 syntax keyword typescriptExport                export
-  \ nextgroup=typescriptExportType
-  \ skipwhite
+  \ nextgroup=@typescriptExportClause skipwhite skipempty skipnl
+" Let the existing comment groups consume the comment before resuming the clause.
+syntax match typescriptExportComment +/[/*]+
+  \ contained transparent contains=@typescriptComments
+  \ nextgroup=@typescriptExportClause skipwhite skipempty skipnl
 syntax match typescriptExportType              /\<type\s*{\@=/
   \ contained skipwhite skipempty skipnl
+syntax region  typescriptExportBlock
+  \ matchgroup=typescriptBraces
+  \ start=/{/ end=/}/
+  \ contained
+  \ contains=typescriptIdentifierName,typescriptExportTypeModifier,typescriptString,@typescriptComments
+  \ fold
+" Treat type as a name in `export { type }` and `export { type as T }`.
+syntax match typescriptExportTypeModifier /\<type\>\%(\_s*\%(as\>\|[,}]\)\)\@!/ contained
 syntax keyword typescriptModule                namespace module
 
 

@@ -108,6 +108,7 @@ hi def link typescriptImportDefer           Keyword
 hi def link typescriptAmbientDeclaration    Keyword
 hi def link typescriptExport                Keyword
 hi def link typescriptExportType            Keyword 
+hi def link typescriptExportTypeModifier    typescriptExportType
 hi def link typescriptModule                Keyword
 hi def link typescriptTry                   Exception
 hi def link typescriptExceptions            Exception
