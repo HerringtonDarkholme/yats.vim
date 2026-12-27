@@ -25,8 +25,10 @@ syntax match typescriptGenericDefault /=/
 "><
 " class A extend B<T> {} // ClassBlock
 " func<T>() // FuncCallArg
+" In a comparison like if (a<b), a simple operand followed by ), && or ||
+" cannot start a type argument list. Leave the < to typescriptBinaryOp.
 syntax region typescriptTypeArguments matchgroup=typescriptTypeBrackets
-  \ start=/\></ end=/>/
+  \ start=/\><\%(\s*[[:keyword:].]\+\s*\%()\|&&\|||\)\)\@!/ end=/>/
   \ contains=@typescriptType
   \ nextgroup=typescriptFuncCallArg,@typescriptTypeOperator
   \ contained skipwhite skipempty

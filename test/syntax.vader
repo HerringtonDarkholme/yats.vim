@@ -323,6 +323,33 @@ Execute:
   AssertEqual 'typescriptPredefinedType', SyntaxAt(1, 5)
   AssertEqual 'typescriptBinaryOp', SyntaxAt(2, 5)
 
+Given typescript (comparison without spaces before a template literal):
+  if (a<b) {
+    `${a}`;
+  }
+  const after = 1;
+Execute:
+  AssertEqual 'typescriptBinaryOp', SyntaxAt(1, 6)
+  AssertEqual 'typescriptTemplate', SyntaxAt(2, 3)
+  AssertEqual 'typescriptVariable', SyntaxAt(4, 1)
+
+Given typescript (comparisons in a compound condition):
+  if (a<b && i<items.length || n<5) {}
+  const after = 1;
+Execute:
+  AssertEqual 'typescriptBinaryOp', SyntaxAt(1, 6)
+  AssertEqual 'typescriptBinaryOp', SyntaxAt(1, 13)
+  AssertEqual 'typescriptBinaryOp', SyntaxAt(1, 31)
+  AssertEqual 'typescriptVariable', SyntaxAt(2, 1)
+
+Given typescript (multiline type arguments in a condition):
+  if (check<T
+    >(value)) {}
+Execute:
+  AssertEqual 'typescriptTypeBrackets', SyntaxAt(1, 10)
+  AssertEqual 'typescriptTypeReference', SyntaxAt(1, 11)
+  AssertEqual 'typescriptTypeBrackets', SyntaxAt(2, 3)
+
 Given typescript (generic Set constructor):
   new Set<Name>(['abc'])
 Execute:
