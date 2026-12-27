@@ -715,6 +715,37 @@ Execute:
   AssertEqual 'typescriptArrowFuncDef', SyntaxAt(1, 20)
   AssertEqual 'typescriptArrowFunc', SyntaxAt(1, 21)
 
+Given typescript (template inside a typed async function expression):
+  (async function (e): Promise<void> {
+    console.log(`${JSON.stringify(e)}`)
+    // still inside the function
+  })
+  const after = 1
+Execute:
+  AssertEqual 'typescriptFuncKeyword', SyntaxAt(1, 8)
+  AssertEqual 'typescriptTemplate', SyntaxAt(2, 15)
+  AssertEqual 'typescriptLineComment', SyntaxAt(3, 3)
+  AssertEqual 'typescriptVariable', SyntaxAt(5, 1)
+
+Given typescript (typed async function in an object literal):
+  const handlers = {
+    run: async function (): Promise<void> {
+      const value = 1
+    },
+    next: true
+  }
+Execute:
+  AssertEqual 'typescriptVariable', SyntaxAt(3, 5)
+  AssertEqual 'typescriptObjectLabel', SyntaxAt(5, 3)
+
+Given typescript (comment before an async function body):
+  async function read(): Promise<void> /* body */ {
+    const value = 1
+  }
+Execute:
+  AssertEqual 'typescriptComment', SyntaxAt(1, 38)
+  AssertEqual 'typescriptVariable', SyntaxAt(2, 3)
+
 Given typescript (async arrow function):
   let a = async ( a: T ) => { }
 Execute:

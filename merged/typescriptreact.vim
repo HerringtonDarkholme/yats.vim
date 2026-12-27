@@ -2046,7 +2046,7 @@ syntax cluster typescriptValue
 syntax cluster typescriptEventExpression       contains=typescriptArrowFuncDef,typescriptParenExp,@typescriptValue,typescriptRegexpString,@typescriptEventTypes,typescriptOperator,typescriptGlobal,jsxRegion
 
 syntax keyword typescriptAsyncFuncKeyword      async
-  \ nextgroup=typescriptFuncKeyword,typescriptArrowFuncDef,typescriptArrowFuncTypeParameter
+  \ nextgroup=typescriptFuncImpl,typescriptArrowFuncDef,typescriptArrowFuncTypeParameter
   \ skipwhite
 
 syntax keyword typescriptAsyncFuncKeyword      await
@@ -2090,7 +2090,7 @@ syntax region typescriptReturnAnnotation contained start=/:/ end=/{/me=e-1 conta
 
 
 syntax region typescriptFuncImpl contained start=/function\>/ end=/{\|;\|\n/me=e-1
-  \ contains=typescriptFuncKeyword
+  \ contains=typescriptFuncKeyword,@typescriptComments
   \ nextgroup=typescriptBlock
 
 syntax cluster typescriptCallImpl contains=typescriptGenericImpl,typescriptParamImpl
