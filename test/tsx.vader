@@ -7,6 +7,13 @@ Execute:
   AssertEqual 'tsxIntrinsicTagName', SyntaxAt(1, 10)
   AssertEqual 'typescriptVariable', SyntaxAt(2, 1)
 
+Given typescriptreact (JSX after a type export):
+  export { type Props };
+  const view = <span />;
+Execute:
+  AssertEqual 'typescriptVariable', SyntaxAt(2, 1)
+  AssertEqual 'tsxIntrinsicTagName', SyntaxAt(2, 15)
+
 Given typescriptreact (basic void):
   var a = <img/>
   var b = 123
